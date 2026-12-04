@@ -1,6 +1,6 @@
 FROM almalinux:9
-ARG course="docker"
-    trainer="Pavan"
+ARG course="docker" \
+    trainer="Pavan" \
     duration="3 days"
 ENV course=${course} \
     trainer=${trainer}
