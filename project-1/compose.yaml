@@ -14,11 +14,22 @@ services:
     container_name: redis
   user:
     image: user:1.0.0 # docker build -t user:1.0.0 .
-    build: User # Dockerfile path 
+    build: user # Dockerfile path 
     container_name: user
     depends_on:
       - mongodb
       - redis
+  cart:
+    image: cart:1.0.0 # docker build -t cart:1.0.0 .
+    build: cart # Dockerfile path 
+    container_name: cart
+    environment:
+      REDIS_HOST: "redis"
+      CATALOGUE_HOST: "catalogue"
+      CATALOGUE_PORT: "8080"
+    depends_on:
+      - redis
+      - catalogue
 networks:
   default:
     driver: bridge
