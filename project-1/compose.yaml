@@ -45,8 +45,8 @@ services:
       DB_HOST: "mysql"
       DB_USER: "shipping"
       DB_PASSWORD: "RoboShop@1"
-      depends_on:
-        - mysql
+    depends_on:
+      - mysql
 networks:
   default:
     driver: bridge
