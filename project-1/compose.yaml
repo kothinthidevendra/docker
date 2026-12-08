@@ -30,6 +30,12 @@ services:
     depends_on:
       - redis
       - catalogue
+  mysql:
+    image: mysql:8.4.0 # docker build -t mysql:8.4.0 .
+    build: mysql # Dockerfile path 
+    container_name: mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: "RoboShop@1"
 networks:
   default:
     driver: bridge
