@@ -8,7 +8,7 @@ services:
     build: catalogue
     container_name: catalogue
     environment:
-      - MONGO_URL="mongodb://mongodb:27017/catalogue"
+      MONGO_URL: "mongodb://mongodb:27017/catalogue"
     depends_on:
       - mongodb
   redis:
@@ -20,8 +20,8 @@ services:
     build: user
     container_name: user
     environment:
-      - MONGO_URL="mongodb://mongodb:27017/users"
-      - REDIS_URL="redis://redis:6379"
+      MONGO_URL: "mongodb://mongodb:27017/users"
+      REDIS_URL: "redis://redis:6379"
     depends_on:
       - mongodb
       - redis
@@ -30,9 +30,9 @@ services:
     build: cart
     container_name: cart
     environment:
-      - REDIS_HOST="redis"
-      - CATALOGUE_HOST="catalogue"
-      - CATALOGUE_PORT="8080"
+      REDIS_HOST: "redis"
+      CATALOGUE_HOST: "catalogue"
+      CATALOGUE_PORT: "8080"
 networks:
   default:
     driver: bridge
