@@ -1,7 +1,7 @@
-FROM node:24
+FROM node:24.23.0
 WORKDIR /app
+EXPOSE 8080
 COPY package.json ./
-COPY server.js ./
+COPY *.js ./
 RUN npm install
-EXPOSE 3000
 CMD ["node", "server.js"]
